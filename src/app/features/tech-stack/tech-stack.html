@@ -1,0 +1,48 @@
+<section class="tech-stack-section section" id="tech-stack">
+  <div class="container">
+    <div class="tech-stack-heading">
+      <span class="section-label">03 / TECH STACK</span>
+
+      <h2 class="section-title">
+        Tools of the
+        <span class="gradient-text">trade.</span>
+      </h2>
+
+      <p class="section-description">
+        Technologies and platforms I use to build applications,
+        solve problems, and improve business processes.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      @for (category of categories; track category.title) {
+        <article class="skill-category">
+          <h3>{{ category.title }}</h3>
+
+          <div class="skill-list">
+            @for (skill of category.skills; track skill.name) {
+              <div class="skill-item" [title]="skill.name">
+                @if (skill.iconUrl) {
+                  <img
+                    class="skill-logo"
+                    [src]="skill.iconUrl"
+                    [alt]="skill.name + ' logo'"
+                    loading="lazy"
+                  />
+                } @else if (skill.icon) {
+                  <i [class]="skill.icon" aria-hidden="true"></i>
+                } @else {
+                  <span class="skill-fallback">
+                    {{ skill.name.charAt(0) }}
+                  </span>
+                }
+
+                <span>{{ skill.name }}</span>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

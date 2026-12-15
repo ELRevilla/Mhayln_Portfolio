@@ -1,0 +1,58 @@
+<section class="section credentials-section" id="certifications">
+  <div class="container">
+    <div class="credentials-heading">
+      <div>
+        <span class="section-label">05 / EDUCATION & CERTIFICATIONS</span>
+        <h2 class="section-title">
+          Built on knowledge.<br />
+          <span class="gradient-text">Driven by growth.</span>
+        </h2>
+      </div>
+
+      <p class="section-description">
+        A foundation in information technology, strengthened by continuous
+        learning, professional development, and a commitment to improving
+        how technology serves people and businesses.
+      </p>
+    </div>
+
+    <article class="education-card">
+      <div class="education-icon" aria-hidden="true">
+        <span>ED</span>
+      </div>
+
+      <div class="education-content">
+        <span class="card-eyebrow">EDUCATION</span>
+        <h3>{{ education.degree }}</h3>
+        <p class="school-name">{{ education.school }} · {{ education.campus }}</p>
+      </div>
+
+      <span class="education-period">{{ education.period }}</span>
+    </article>
+
+    <div class="certifications-heading-row">
+      <div>
+        <span class="card-eyebrow">CONTINUOUS LEARNING</span>
+        <h3>Certifications & Training</h3>
+      </div>
+      <span class="credential-count">{{ certifications.length }} PROGRAMS</span>
+    </div>
+
+    <div class="certifications-grid">
+      @for (certification of certifications; track certification.title; let i = $index) {
+        <article class="certification-card">
+          <div class="certification-topline">
+            <span class="certification-number">
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </span>
+            <span class="certification-mark" aria-hidden="true">↗</span>
+          </div>
+
+          <span class="certification-category">{{ certification.category }}</span>
+          <h4>{{ certification.title }}</h4>
+          <p>{{ certification.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

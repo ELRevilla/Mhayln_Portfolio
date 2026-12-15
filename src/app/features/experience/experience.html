@@ -1,0 +1,89 @@
+<section class="experience-section section" id="experience">
+  <div class="container">
+    <div class="experience-heading">
+      <span class="section-label">04 / CAREER JOURNEY</span>
+
+      <h2 class="section-title">
+        Experience built through
+        <span class="gradient-text">evolution.</span>
+      </h2>
+
+      <p class="section-description">
+        From engineering and application support to technical leadership and system
+        development—every role has shaped how I approach technology and problem-solving.
+      </p>
+    </div>
+
+    <div class="career-summary">
+      <div class="summary-item">
+        <strong>7+</strong>
+        <span>Years of experience</span>
+      </div>
+
+      <div class="summary-item">
+        <strong>03</strong>
+        <span>Career milestones</span>
+      </div>
+
+      <div class="summary-item">
+        <strong>02</strong>
+        <span>Organizations</span>
+      </div>
+    </div>
+
+    <div class="experience-timeline">
+      @for (experience of experiences; track experience.role) {
+        <article class="experience-entry">
+          <div class="experience-meta">
+            <span class="experience-period">{{ experience.period }}</span>
+
+            @if (experience.current) {
+              <span class="current-label">
+                <span></span>
+                CURRENT ROLE
+              </span>
+            }
+          </div>
+
+          <div class="timeline-marker">
+            <span [class.current-marker]="experience.current"></span>
+          </div>
+
+          <div class="experience-content">
+            <span class="experience-type">{{ experience.type }}</span>
+
+            <div class="experience-company">
+              <h3>{{ experience.company }}</h3>
+              <span class="experience-location">{{ experience.location }}</span>
+            </div>
+
+            <h4>{{ experience.role }}</h4>
+
+            <p class="experience-description">
+              {{ experience.description }}
+            </p>
+
+            <div class="responsibilities">
+              <span class="detail-label">KEY CONTRIBUTIONS</span>
+
+              <ul>
+                @for (item of experience.responsibilities; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            </div>
+
+            <div class="experience-technologies">
+              @for (technology of experience.technologies; track technology) {
+                <span class="technology-item" [title]="technology">
+                  <i [class]="getTechnologyIcon(technology)" aria-hidden="true"></i>
+                  {{ technology }}
+                </span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

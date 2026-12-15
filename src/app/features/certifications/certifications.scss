@@ -1,0 +1,219 @@
+:host {
+  display: block;
+}
+
+.credentials-section {
+  overflow: hidden;
+}
+
+.credentials-heading {
+  display: grid;
+  grid-template-columns: 1.1fr 0.7fr;
+  align-items: end;
+  gap: 64px;
+  margin-bottom: 54px;
+}
+
+.credentials-heading .section-title {
+  margin-bottom: 0;
+}
+
+.credentials-heading .section-description {
+  margin: 0 0 8px;
+}
+
+.education-card {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 34px;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 5% 50%, rgba(84, 224, 206, 0.09), transparent 35%),
+    var(--bg-card);
+}
+
+.education-icon {
+  display: grid;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid var(--border-accent);
+  border-radius: 18px;
+  color: var(--accent);
+  background: rgba(84, 224, 206, 0.08);
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.education-content {
+  flex: 1;
+}
+
+.card-eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.education-content h3 {
+  margin: 9px 0 7px;
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.school-name {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.education-period {
+  align-self: flex-start;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.certifications-heading-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 76px 0 26px;
+}
+
+.certifications-heading-row h3 {
+  margin: 9px 0 0;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.credential-count {
+  padding-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.certification-card {
+  min-height: 205px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.certification-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-accent);
+  background: var(--bg-elevated);
+}
+
+.certification-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.certification-number {
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.certification-mark {
+  color: var(--text-muted);
+  font-size: 17px;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.certification-card:hover .certification-mark {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+
+.certification-category {
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.certification-card h4 {
+  margin: 10px 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.certification-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+  .certifications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .credentials-heading {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .education-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 24px;
+  }
+
+  .education-content {
+    flex-basis: calc(100% - 90px);
+  }
+
+  .education-period {
+    margin-left: 90px;
+  }
+
+  .certifications-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 54px;
+  }
+
+  .certifications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certification-card {
+    min-height: auto;
+  }
+}

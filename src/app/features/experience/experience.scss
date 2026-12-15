@@ -1,0 +1,351 @@
+:host {
+  display: block;
+}
+
+.experience-section {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(84, 224, 206, 0.035), transparent 30%),
+    var(--bg-primary);
+}
+
+.experience-heading {
+  max-width: 760px;
+  margin-bottom: 48px;
+
+  .section-title {
+    margin-bottom: 18px;
+  }
+
+  .section-description {
+    margin: 0;
+  }
+}
+
+/* Career statistics */
+
+.career-summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(35px, 6vw, 85px);
+  margin-bottom: 75px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  strong {
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+}
+
+/* Editorial timeline */
+
+.experience-timeline {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    top: 8px;
+    bottom: 55px;
+    left: 185px;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      var(--accent),
+      rgba(84, 224, 206, 0.08)
+    );
+    content: '';
+  }
+}
+
+.experience-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 24px minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: 58px;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &:not(:last-child) .experience-content {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 55px;
+  }
+}
+
+.experience-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  padding-top: 3px;
+}
+
+.experience-period {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
+.current-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent-soft);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 9px var(--accent);
+  }
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+
+  span {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+    background: var(--bg-primary);
+  }
+
+  .current-marker {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgba(84, 224, 206, 0.12);
+  }
+}
+
+/* Career details */
+
+.experience-content {
+  min-width: 0;
+}
+
+.experience-type,
+.detail-label {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.experience-type {
+  display: inline-block;
+  margin-bottom: 13px;
+}
+
+.experience-company {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+}
+
+.experience-location {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.experience-content h4 {
+  margin: 9px 0 15px;
+  color: var(--accent-soft);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.experience-description {
+  max-width: 760px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.responsibilities {
+  margin-top: 28px;
+
+  ul {
+    display: grid;
+    gap: 11px;
+    margin: 15px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-left: 19px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.75;
+
+    &::before {
+      position: absolute;
+      top: 9px;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: '';
+    }
+  }
+}
+
+/* Technology labels */
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 26px;
+
+  span {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    transition: color var(--transition);
+
+    &:not(:last-child)::after {
+      margin-left: 9px;
+      color: var(--accent);
+      content: '·';
+    }
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .career-summary {
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 55px;
+  }
+
+  .summary-item strong {
+    font-size: 26px;
+  }
+
+  .summary-item span {
+    max-width: 85px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .experience-timeline::before {
+    left: 5px;
+  }
+
+  .experience-entry {
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 17px;
+    padding-bottom: 42px;
+
+    &:not(:last-child) .experience-content {
+      padding-bottom: 40px;
+    }
+  }
+
+  .experience-meta {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 0 15px;
+  }
+
+  .timeline-marker {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    justify-content: flex-start;
+    padding-top: 3px;
+  }
+
+  .experience-content {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .experience-company {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+
+    h3 {
+      font-size: 26px;
+    }
+  }
+
+  .experience-location {
+    margin: 0;
+  }
+
+  .experience-description,
+  .responsibilities li {
+    font-size: 13px;
+  }
+}
+
+/* Technology logo reveal */
+
+.technology-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color var(--transition);
+
+  i {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  &:hover {
+    color: var(--accent);
+  }
+}

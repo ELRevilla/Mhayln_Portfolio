@@ -1,0 +1,97 @@
+<section class="about-section section" id="about">
+  <div class="container">
+    <div class="about-heading" data-reveal>
+      <span class="section-label">01 / GET TO KNOW ME</span>
+      <h2 class="section-title">
+        More than just <span class="gradient-text">code.</span>
+      </h2>
+      <p class="about-intro">
+        I bring together technology, problem-solving, and people
+        to build solutions that make a difference.
+      </p>
+    </div>
+
+    <div class="about-stats" data-reveal>
+      @for (stat of stats; track stat.label) {
+        <div class="stat-item">
+          <strong>{{ stat.value }}</strong>
+          <div>
+            <h4>{{ stat.label }}</h4>
+            <p>{{ stat.detail }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="about-layout">
+      <div class="about-story" data-reveal>
+        <span class="eyebrow">MY STORY</span>
+
+        <h3>
+          A technology professional who
+          <span class="gradient-text">thinks beyond the screen.</span>
+        </h3>
+
+        <p>
+          I'm Emma Lyn Revilla, an IT professional with over seven years
+          of experience across application support, system operations,
+          and full-stack development.
+        </p>
+
+        <p>
+          Throughout my career, I've worked across different areas of
+          technology — from supporting business-critical applications
+          and resolving production issues to developing systems,
+          automating workflows, and improving existing processes.
+        </p>
+
+        <p>
+          Today, I work in IT management and development, where I help
+          connect business requirements with technical execution.
+          I collaborate with stakeholders, coordinate development
+          activities, and contribute to solutions that support everyday
+          business operations.
+        </p>
+
+        <div class="about-principles">
+          <span class="eyebrow">WHAT I BELIEVE IN</span>
+
+          @for (principle of principles; track principle) {
+            <div class="principle-item">
+              <span class="principle-check">↗</span>
+              <p>{{ principle }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="about-highlights" data-reveal>
+        <div class="highlights-heading">
+          <span class="eyebrow">WHAT I BRING TO THE TABLE</span>
+          <span class="highlight-count">04 AREAS</span>
+        </div>
+
+        @for (item of highlights; track item.number) {
+          <article class="highlight-item">
+            <span class="highlight-number">{{ item.number }}</span>
+
+            <div class="highlight-content">
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+            </div>
+
+            <span class="highlight-arrow">↗</span>
+          </article>
+        }
+
+        <div class="about-note">
+          <span class="note-symbol">✳</span>
+          <p>
+            Always learning. Always improving. Always looking for
+            better ways to make technology work.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,515 @@
+:host {
+  display: block;
+}
+
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 65%, rgba(84, 224, 206, 0.07), transparent 32%),
+    var(--bg-primary);
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  align-items: center;
+  gap: clamp(48px, 8vw, 110px);
+}
+
+.contact-title {
+  margin: 22px 0;
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.contact-description {
+  max-width: 430px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.contact-email {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 36px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contact-email > span:first-child {
+  width: 100%;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.email-arrow {
+  transition: transform var(--transition);
+}
+
+.contact-email:hover .email-arrow {
+  transform: translate(3px, -3px);
+}
+
+.contact-form {
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  text-align: left;
+}
+
+.form-heading {
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.form-heading h3 {
+  margin: 10px 0 0;
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-align: left;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.form-field label {
+  display: block;
+  align-self: flex-start;
+  width: 100%;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.form-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field-error {
+  color: #ff8585;
+  font-size: 11px;
+  text-align: left;
+}
+
+.submit-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.form-status {
+  margin: 18px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.form-status.success {
+  color: var(--accent);
+}
+
+.form-status.error {
+  color: #ff8585;
+}
+
+.form-note {
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+@media (max-width: 850px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .contact-intro {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-form {
+    padding: 24px 18px;
+  }
+
+  .contact-email {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   CHIBI CAT SUCCESS CELEBRATION
+========================================= */
+
+.success-celebration {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 255px;
+  margin-top: 28px;
+  padding: 22px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(84, 224, 206, 0.2);
+  border-radius: 20px;
+  background: rgba(84, 224, 206, 0.045);
+  text-align: center;
+  animation: success-appear 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cat-mascot {
+  position: relative;
+  z-index: 2;
+  width: 145px;
+  height: 145px;
+  animation: cat-bounce 2.5s ease-in-out infinite;
+}
+
+.chibi-cat {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cat-shadow {
+  fill: rgba(0, 0, 0, 0.15);
+}
+
+.cat-body {
+  fill: #f2c9a5;
+  stroke: #dcae88;
+  stroke-width: 2;
+}
+
+.cat-paw {
+  fill: #ffe0c2;
+  stroke: #dcae88;
+  stroke-width: 1.5;
+}
+
+.cat-head-group {
+  transform-box: view-box;
+  transform-origin: 90px 108px;
+  animation: cat-bow 3s ease-in-out infinite;
+}
+
+.cat-head {
+  fill: #ffe0c2;
+  stroke: #dcae88;
+  stroke-width: 2;
+}
+
+.cat-ear {
+  fill: #ffe0c2;
+  stroke: #dcae88;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.cat-inner-ear {
+  fill: #f5a7a7;
+}
+
+.cat-eye {
+  fill: #51413d;
+}
+
+.cat-eye-shine {
+  fill: white;
+}
+
+.cat-cheek {
+  fill: #f4a2a2;
+  opacity: 0.85;
+}
+
+.cat-nose {
+  fill: #d88787;
+}
+
+.cat-mouth,
+.cat-whisker {
+  fill: none;
+  stroke: #73534b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.cat-bow path,
+.cat-bow circle {
+  fill: #ff7d9c;
+  stroke: #e75d81;
+  stroke-width: 1;
+}
+
+.success-title {
+  position: relative;
+  z-index: 2;
+  margin: 8px 0 5px;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: clamp(17px, 3vw, 21px);
+  font-weight: 700;
+  animation: message-pop 700ms 250ms both;
+}
+
+.success-caption {
+  position: relative;
+  z-index: 2;
+  max-width: 300px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  animation: message-pop 700ms 400ms both;
+}
+
+.success-heart {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  color: #ff7d9c;
+  font-size: 30px;
+  animation: heart-float 2s ease-in-out infinite;
+}
+
+/* Confetti */
+
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  width: 8px;
+  height: 13px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: confetti-burst 2.4s ease-out infinite;
+}
+
+.confetti-1 {
+  --confetti-x: -105px;
+  --confetti-delay: 0s;
+  background: #54e0ce;
+}
+
+.confetti-2 {
+  --confetti-x: 105px;
+  --confetti-delay: 0.2s;
+  background: #c5f277;
+}
+
+.confetti-3 {
+  --confetti-x: -75px;
+  --confetti-delay: 0.4s;
+  background: #ff7d9c;
+}
+
+.confetti-4 {
+  --confetti-x: 75px;
+  --confetti-delay: 0.6s;
+  background: #f7ca78;
+}
+
+.confetti-5 {
+  --confetti-x: -135px;
+  --confetti-delay: 0.8s;
+  background: #a99aff;
+}
+
+.confetti-6 {
+  --confetti-x: 135px;
+  --confetti-delay: 1s;
+  background: #54e0ce;
+}
+
+.confetti-7 {
+  --confetti-x: -45px;
+  --confetti-delay: 1.2s;
+  background: #f7ca78;
+}
+
+.confetti-8 {
+  --confetti-x: 45px;
+  --confetti-delay: 1.4s;
+  background: #ff7d9c;
+}
+
+.confetti-9 {
+  --confetti-x: -120px;
+  --confetti-delay: 1.6s;
+  background: #c5f277;
+}
+
+.confetti-10 {
+  --confetti-x: 120px;
+  --confetti-delay: 1.8s;
+  background: #a99aff;
+}
+
+@keyframes cat-bow {
+  0%, 35%, 100% {
+    transform: rotate(0deg);
+  }
+
+  48%, 68% {
+    transform: rotate(13deg) translateY(3px);
+  }
+
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes cat-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 15px) rotate(0deg) scale(0.4);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--confetti-x), -115px) rotate(300deg) scale(1);
+  }
+}
+
+@keyframes message-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes success-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heart-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-celebration,
+  .cat-mascot,
+  .cat-head-group,
+  .confetti-piece,
+  .success-title,
+  .success-caption,
+  .success-heart {
+    animation: none !important;
+  }
+
+  .success-celebration {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,88 @@
+:host {
+  display: block;
+  overflow: clip;
+  background: var(--bg-primary);
+}
+
+/* HERO SOCIAL LINKS */
+.hero-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-socials > span {
+  flex-basis: 100%;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.hero-socials a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.hero-socials a:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: rgba(84, 224, 206, 0.08);
+  color: var(--accent);
+  box-shadow: 0 8px 24px rgba(84, 224, 206, 0.08);
+}
+
+.hero-socials a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.hero-socials a::after {
+  content: '↗';
+  font-size: 0.85rem;
+  transition: transform 250ms ease;
+}
+
+.hero-socials a:hover::after {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 480px) {
+  .hero-socials {
+    gap: 9px;
+  }
+
+  .hero-socials a {
+    min-height: 36px;
+    padding-inline: 12px;
+    font-size: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-socials a,
+  .hero-socials a::after {
+    transition: none;
+  }
+}

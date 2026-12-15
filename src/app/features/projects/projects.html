@@ -1,0 +1,113 @@
+<section class="projects-section section" id="projects">
+  <div class="container">
+    <div class="projects-heading">
+      <div>
+        <span class="section-label">Selected work</span>
+        <h2 class="section-title">
+          Turning ideas into
+          <span class="gradient-text">working systems.</span>
+        </h2>
+      </div>
+
+      <p class="section-description">
+        A selection of applications, platforms, and automation solutions
+        I've helped design, develop, and deliver.
+      </p>
+    </div>
+
+    <div class="project-showcase">
+      <div class="project-visual">
+        <div class="visual-topbar">
+          <div class="window-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <span class="visual-label">PROJECT / {{ activeProject.number }}</span>
+        </div>
+
+        <div class="project-image">
+          <img
+            [src]="activeProject.image"
+            [alt]="activeProject.title + ' project preview'"
+            loading="lazy"
+          />
+
+          <div class="image-fallback">
+            <span>PROJECT PREVIEW</span>
+            <strong>{{ activeProject.title }}</strong>
+            <small>Screenshot coming soon</small>
+          </div>
+        </div>
+
+        <div class="visual-footer">
+          <span>SELECTED PROJECTS</span>
+          <span>{{ activeProject.number }} / 04</span>
+        </div>
+      </div>
+
+      <div class="project-information">
+        <div class="project-meta">
+          <span class="project-number">{{ activeProject.number }}</span>
+          <span class="project-category">{{ activeProject.category }}</span>
+        </div>
+
+        <h3>{{ activeProject.title }}</h3>
+
+        <p class="project-description">
+          {{ activeProject.description }}
+        </p>
+
+        <div class="contribution">
+          <span class="detail-label">MY CONTRIBUTION</span>
+          <p>{{ activeProject.contribution }}</p>
+        </div>
+
+        <div class="project-technologies">
+          <span class="detail-label">TECHNOLOGIES USED</span>
+
+          <div class="technology-list">
+            @for (technology of activeProject.technologies; track technology) {
+              <span class="technology-tag">{{ technology }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="project-controls">
+          <div class="slide-indicators">
+            @for (project of projects; track project.number; let i = $index) {
+              <button
+                type="button"
+                [class.active]="activeIndex === i"
+                [attr.aria-label]="'Show project ' + project.title"
+                [attr.aria-current]="activeIndex === i ? 'true' : null"
+                (click)="selectProject(i)"
+              ></button>
+            }
+          </div>
+
+          <div class="navigation-buttons">
+            <button
+              type="button"
+              class="nav-button"
+              aria-label="Previous project"
+              (click)="previousProject()"
+            >
+              ←
+            </button>
+
+            <button
+              type="button"
+              class="nav-button next"
+              aria-label="Next project"
+              (click)="nextProject()"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
